@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contador de Calorias e Proteínas</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topo">
+    <h1>Contador de Calorias</h1>
+    <div class="resumo">
+      <p>Calorias: <strong id="total-calorias">0</strong> kcal</p>
+      <p>Proteínas: <strong id="total-proteina">0</strong> g</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="painel-alimentos">
+      <h2>Alimentos</h2>
+      <div class="grid-alimentos" id="grid-alimentos"></div>
+    </section>
+
+    <aside class="painel-consumidos">
+      <h2>Consumidos hoje</h2>
+      <ul class="lista-consumidos" id="lista-consumidos"></ul>
+    </aside>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
