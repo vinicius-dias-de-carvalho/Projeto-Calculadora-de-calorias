@@ -74,21 +74,24 @@ function adicionar(id){
   let resultado = alimentos.find((p)=> p.id == id)
   let ver = consumidos.find((p)=> p.id === id)
   if(ver){
-    ver.quantidade += qtd
+    ver.quantidade += 1
   }else{
     consumidos.push({
       ...resultado,
-      quantidade: qtd = 1
+      quantidade: 1
     })
   }
   
 
- document.getElementById('total-calorias').textContent = consumidos.reduce((total, item)=> total + item.calorias * item.quantidade, 0)
 
- document.getElementById('total-proteina').textContent = consumidos.reduce((total, item)=> total + item.proteina * item.quantidade, 0 ).toFixed(1)
-
+ atualizartotais()
  consumidoshoje();
 }
+ function atualizartotais(){
+   document.getElementById('total-calorias').textContent = consumidos.reduce((total, item)=> total + item.calorias * item.quantidade, 0)
+
+ document.getElementById('total-proteina').textContent = consumidos.reduce((total, item)=> total + item.proteina * item.quantidade, 0 ).toFixed(1)
+ }
 
 function consumidoshoje(){
  let lista = document.getElementById("lista-consumidos")
@@ -104,4 +107,24 @@ function consumidoshoje(){
     </div>`})
     
      
+   }
+
+   function remover(id){
+   let item = consumidos.find((p)=> p.id === id)
+   
+   
+  if(item){
+  item.quantidade -= 1
+
+  }
+  if(item.quantidade <= 0){
+    consumidos = consumidos.filter((p)=> p.id !== id)
+   }
+   
+   
+   atualizartotais();
+   consumidoshoje()
+   
+    
+
    }
